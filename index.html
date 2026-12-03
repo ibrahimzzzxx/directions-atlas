@@ -37,7 +37,18 @@ let prop,cart;const originalWord=word;const routeScene=!Object.keys(positions).i
 let lower=word.toLowerCase(),hospital=/hospital|laboratory|pharmacy|reception|lift|ward|corridor|doors|entrance|again/.test(lower);
 function sign(label,x,y,z){let c=document.createElement('canvas');c.width=512;c.height=128;let ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,512,128);ctx.fillStyle='#142b46';ctx.font='bold 48px Arial';ctx.textAlign='center';ctx.fillText(label,256,80);let tex=new T.CanvasTexture(c);let sp=new T.Sprite(new T.SpriteMaterial({map:tex}));sp.position.set(x,y,z);sp.scale.set(1.8,.45,1);scene.add(sp);}
 box(0,.02,0,8,.04,1.4,0x253b50);box(0,.02,0,1.4,.04,6,0x253b50);
-if(hospital){for(let [x,z,c,n] of [[-2,-2,0x459bd0,'Pharmacy'],[2,-2,0x45c8bd,'Reception'],[-2,2,0x8195c8,'Entrance'],[2,2,0xcba36a,'Laboratory']]){box(x,.06,z,2.3,.12,1.9,c);box(x,.5,z+(z<0?-.9:.9),2.3,.9,.12,c);box(x+(x<0?-1.1:1.1),.5,z,.12,.9,1.8,c);sign(n,x,1.25,z);box(x,.25,z,.65,.4,.5,0xe4edf4);}routePoints=[[-2,2],[0,2],[0,0],[2,0],[2,2]];}
+if(hospital){
+box(0,.02,0,8.5,.12,6.5,0xe5e9e8);
+for(let [x,z,c,n] of [[-2,-2,0xcee9df,'Pharmacy'],[2,-2,0xd8e8f7,'Reception'],[-2,2,0xe9e4d8,'Entrance'],[2,2,0xe1d9ef,'Laboratory']]){
+box(x,.09,z,2.8,.08,2.2,c);box(x,.65,z+(z<0?-1.1:1.1),2.8,1.2,.12,0xf4f6f8);box(x+(x<0?-1.4:1.4),.65,z,.12,1.2,2.2,0xf4f6f8);
+for(let dx of [-1.05,1.05])box(x+dx,.65,z+(z<0?1.1:-1.1),.7,1.2,.12,0xf4f6f8);
+sign(n,x,1.65,z);
+if(n==='Pharmacy'){for(let k=0;k<3;k++){box(x-.95,.3+k*.32,z-.7, .65,.09,.45,0x728ca3);for(let j=0;j<4;j++)box(x-1.18+j*.15,.42+k*.32,z-.7,.11,.16,.15,[0x459bd0,0x45c8bd,0xffffff,0xffb34d][j]);}box(x+.55,.48,z+.4,1.1,.85,.45,0x459bd0);}
+if(n==='Reception'){box(x,.48,z-.35,1.8,.85,.6,0x45a5a1);box(x,.98,z-.35,1.85,.12,.65,0xffffff);box(x,.99,z-.55,.35,.32,.08,0x243c50);for(let k=0;k<3;k++){box(x-.8+k*.65,.32,z+.65,.48,.13,.48,0x8195c8);box(x-.8+k*.65,.55,z+.85,.48,.45,.1,0x8195c8);}}
+if(n==='Laboratory'){box(x,.48,z-.45,2,.85,.55,0xeef3f5);for(let k=0;k<4;k++){mesh(new T.CylinderGeometry(.07,.07,.25,16),0x45c8bd,x-.6+k*.2,1.04,z-.45);}box(x+.65,1.04,z-.45,.35,.3,.3,0x526d83);}
+if(n==='Entrance'){for(let k=0;k<2;k++){box(x-.6+k*1.2,.4,z+.3,.65,.2,.5,0x7896a8);box(x-.6+k*1.2,.65,z+.55,.65,.45,.1,0x7896a8);}box(x,.12,z-.55,1.1,.05,.65,0x45a5a1);}
+}routePoints=[[-2,2],[-2,0],[2,0],[2,2]];
+}
 else{for(let x of [-2.5,2.5])for(let z of [-2,2]){box(x,.05,z,2.7,.1,1.9,0x91a9b0);box(x,.65,z,1.5,1.2,1.25,0x91b8d1);for(let dx of [-.4,.4])box(x+dx,.85,z+.64,.25,.3,.03,0xdef5ff);}for(let k=-3;k<=3;k++){if(k!==0){box(k,.05,0,.4,.02,.045,0xffffff);box(0,.05,k,.045,.02,.4,0xffffff);}}for(let x of [-.55,-.3,-.05,.2,.45])box(x,.06,1.05,.13,.02,.45,0xffffff);
 if(lower.includes('traffic lights')){for(let [x,z] of [[.95,1],[-.95,-1]]){box(x,.8,z,.09,1.6,.09,0x8a9ba7);box(x,1.65,z,.3,.72,.26,0x182330);for(let [dy,c] of [[.23,0xe84c4c],[0,0xffc84b],[-.23,0x42dc86]])mesh(new T.SphereGeometry(.095,16,12),c,x,1.65+dy,z+.15);}}if(lower.includes('stop sign')){box(.95,.7,.9,.08,1.4,.08,0x8a9ba7);mesh(new T.CylinderGeometry(.32,.32,.08,8),0xd83139,.95,1.5,.9).rotation.x=Math.PI/2;sign('STOP',.95,1.95,.9);}routePoints=[[0,2.7],[0,0],[lower.includes('left')&&!lower.includes('right')?-3:3,0]];if(!/turn|left|right/.test(lower)||lower.includes('do not turn'))routePoints=[[0,2.7],[0,-2.7]];}
 if(hospital&&!/again|laboratory/.test(lower)){routePoints=[[0,2.7],[0,0],[lower.includes('left')&&!lower.includes('right')?-2:2,0]];if(!/turn|left|right/.test(lower))routePoints=[[0,2.7],[0,-2.7]];}
